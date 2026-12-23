@@ -1,0 +1,237 @@
+:root {
+    --navy: #0f2b56;
+    --orange: #3b82f6;
+    --ink: #e6edf7;
+    --bg: #0b1a33;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("server.jpg");
+  background-size: cover;
+  background-position: center;
+  background-color: rgba(0,10,40,0.55);
+  background-blend-mode: darken;
+}
+
+.hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(11, 26, 51, 0.75);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.hero-sub {
+    font-size: 1.3rem;
+    margin-bottom: 32px;
+    color: #cbd5e1;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.btn.primary {
+    background-color: var(--orange);
+    color: white;
+}
+
+.btn.primary:hover {
+    background-color: #2563eb;
+}
+
+.btn.outline {
+    border: 1px solid var(--orange);
+    color: var(--orange);
+}
+
+.btn.outline:hover {
+    background-color: rgba(59, 130, 246, 0.12);
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #ffffff;
+}
+
+.about-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.about-wrap p {
+    margin-bottom: 12px;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.course-card {
+    padding: 30px 24px;
+    border-radius: 10px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.course-card:hover {
+    transform: translateY(-6px);
+}
+
+.course-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+    color: #fff;
+}
+.course-card:nth-child(1) {
+  background-image: url("mysql.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: rgba(0, 10, 40, 0.65);
+  background-blend-mode: darken;
+}
+.course-card:nth-child(2) {
+  background-image: url("route.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: rgba(0, 10, 40, 0.65);
+  background-blend-mode: darken;
+}
+.course-card:nth-child(3) {
+  background-image: url("python.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: rgba(0, 10, 40, 0.65);
+  background-blend-mode: darken;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    text-align: center;
+}
+
+.stat-item {
+    padding: 24px;
+}
+
+.stat-number {
+    font-size: 3.2rem;
+    font-weight: bold;
+    color: var(--orange);
+    margin-bottom: 8px;
+}
+
+.stat-label {
+    color: #a5b4fc;
+    font-size: 1.05rem;
+}
+
+.contact-wrap {
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+footer {
+    padding: 30px 0;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(59, 130, 246, 0.15);
+}
+
+@media (max-width: 760px) {
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+    .course-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    .section {
+        padding: 50px 0;
+    }
+}
